@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMD</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="./src/CSS/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+          .content-auto {
+            content-visibility: auto;
+          }
+        }
+      </style>
+</head>
+
+<body>
+    <!-- navigation panel -->
+    <div class="navigation" id="navigation">
+        <div class="back-btn" id="back-btn"><img src="./src/images/back-button.png" alt="back image"></div>
+        <div class="navigation-top">
+            <div>
+                <h2 class="text-2xl">Navigation</h2>
+            </div>
+            <a href="./animated-404-page-main/404page.html">Event Day's </a>
+            <a href="./animated-404-page-main/404page.html">Daily Task</a>
+            <a href="./animated-404-page-main/404page.html">Attendance</a>
+            <a href="./animated-404-page-main/404page.html">Salary transaction</a>
+            <div class="dropdown">
+                <a class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                    aria-expanded="false">Employee Data</a>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item " id="viewBtn" data-department="Sales" type="button">Sales Data</a></li>
+                    <li><a class="dropdown-item " id="viewBtn" data-department="Technical" type="button">Technical
+                            Data</a></li>
+                    <li><a class="dropdown-item " id="viewBtn" data-department="Telecalling" type="button">Telecalling
+                            Data</a></li>
+                    <li><a class="dropdown-item " id="viewBtn" data-department="HR" type="button">HR Data</a></li>
+                </ul>
+            </div>
+        </div>
+        <div>
+            <a href="./animated-404-page-main/404page.html">Profile</a>
+        </div>
+    </div>
+
+    <!-- home page  -->
+
+    <nav data-aos="fade-down">
+        <div class="nav-box">
+            <div class="nav-item">
+                <svg id="navigation-btn" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="30" height="30"
+                    viewBox="0,0,255.99382,255.99382">
+                    <g fill="none" fill-rule="nonzero" stroke="none" stroke-width="1" stroke-linecap="butt"
+                        stroke-linejoin="miter" stroke-miterlimit="10" stroke-dasharray="" stroke-dashoffset="0"
+                        font-family="none" font-weight="none" font-size="none" text-anchor="none"
+                        style="mix-blend-mode: normal">
+                        <g transform="scale(6.4,6.4)">
+                            <path d="M1.5,18.5h37v3h-37z" fill="#ffa500"></path>
+                            <path d="M38,19v2h-36v-2h36M39,18h-38v4h38v-4z" fill="#ff4500"></path>
+                            <path d="M1.5,8.5h37v3h-37z" fill="#ffa500"></path>
+                            <path d="M38,9v2h-36v-2h36M39,8h-38v4h38v-4z" fill="#ff4500"></path>
+                            <g>
+                                <path d="M1.5,28.5h37v3h-37z" fill="#ffa500"></path>
+                                <path d="M38,29v2h-36v-2h36M39,28h-38v4h38v-4z" fill="#ff4500"></path>
+                            </g>
+                        </g>
+                    </g>
+                </svg>
+            </div>
+            <div>
+                <a href="./index.html">
+                    <h2>Employee Management Dashboard</h2>
+                </a>
+            </div>
+            <div class="nav-item">
+                <button type="button" class="orgButton" data-bs-toggle="modal" data-bs-target="#addEmployeeModal">Add
+                    Employee</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- hero section  -->
+    <div class="main-container">
+        <!-- Employee Data Analysis Panel -->
+        <div class="analysis-container container-fluid">
+            <div class="row">
+                <div data-aos="zoom-in" data-aos-duration="2000" id="totalEmployees"
+                    class=" data-card div h-[5.5em] w-[16em] bg-white m-auto rounded-[1em] overflow-hidden relative group z-0">
+                    <div
+                        class="circle absolute h-[5em] w-[5em] -top-[4em] -right-[4em] rounded-full bg-[#ffa500] group-hover:scale-[800%] duration-500 z-[-1] op">
+                    </div>
+                    <h5>Total Employees</h5>
+                    <p id="totalEmployeeCount">0</p>
+                </div>
+                <div data-aos="zoom-in" data-aos-duration="2000" id="avgSalary"
+                    class=" data-card div h-[5.5em] w-[16em] bg-white m-auto rounded-[1em] overflow-hidden relative group p-2 z-0">
+                    <div
+                        class="circle absolute h-[5em] w-[5em] -top-[4em] -right-[4em] rounded-full bg-[#ffa500] group-hover:scale-[800%] duration-500 z-[-1] op">
+                    </div>
+                    <h5>Total Salary</h5>
+                    <p id="totalSalary">0</p>
+                </div>
+                <div data-aos="zoom-in" data-aos-duration="2000" id="genderDistribution"
+                    class=" data-card div h-[5.5em] w-[16em] bg-white m-auto rounded-[1em] overflow-hidden relative group p-2 z-0">
+                    <div
+                        class="circle absolute h-[5em] w-[5em] -top-[4em] -right-[4em] rounded-full bg-[#FFa500] group-hover:scale-[800%] duration-500 z-[-1] op">
+                    </div>
+                    <h5>Gender Distribution</h5>
+                    <p id="genderData">M: 0 | F: 0 | O: 0</p>
+                </div>
+                <div data-aos="zoom-in" data-aos-duration="2000" id="departmentDistribution"
+                    class=" data-card div h-[5.5em] w-[20em] bg-white m-auto rounded-[1em] overflow-hidden relative group p-2 z-0">
+                    <div
+                        class="circle absolute h-[8em] w-[8em] -top-[8em] -right-[8em] rounded-full bg-[#ffa500] group-hover:scale-[800%] duration-500 z-[-1] op">
+                    </div>
+                    <h5>Employees by Department</h5>
+                    <p id="departmentData">Sales: 0 | Tech: 0 | Tele: 0 | HR: 0</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="container-fluid1 pb-3 mx-4">
+            <!-- graph -->
+            <div class="canvas-parent" data-aos="zoom-in" data-aos-duration="2000">
+                <canvas id="employeeChart"></canvas>
+            </div>
+            <div class=" list">
+                <div class="main-cards">
+                    <div class="card rounded-[1em]" data-aos="zoom-in" data-aos-duration="2000">
+                        <h5 class="card-title rounded-[0.9em]">Sales</h5>
+                        <div class="img-box"><img src="./src/images/graph_13601356.png" class="card-img-top"
+                                alt="sales png" style="padding: 20px;"></div>
+                        <button class="btn view-btn bg-[#ff5800]" id="viewBtn" type="button"
+                            data-department="Sales">View
+                            Details</button>
+                    </div>
+                    <div class="card rounded-[1em]" data-aos="zoom-in" data-aos-duration="2000">
+                        <h5 class="card-title rounded-[0.9em] ">Technical</h5>
+                        <div class="img-box"><img src="./src/images/cms-icon-compute.png" class="card-img-top"
+                                alt="sales png" style="opacity: 70%;"></div>
+                        <button class="btn view-btn bg-[#ff5800]" id="viewBtn" type="button"
+                            data-department="Technical">View
+                            Details</button>
+                    </div>
+                </div>
+                <div class="main-cards mt-3">
+                    <div class="card rounded-[1em]" data-aos="zoom-in" data-aos-duration="2000">
+                        <h5 class="card-title rounded-[0.9em] ">Telecalling</h5>
+                        <div class="img-box"><img src="./src/images/telemarketer_1597175.png" class="card-img-top"
+                                alt="sales png">
+                        </div>
+                        <button class="btn view-btn bg-[#ff5800]" id="viewBtn" type="button"
+                            data-department="Telecalling">View
+                            Details</button>
+                    </div>
+                    <div class="card rounded-[1em]" data-aos="zoom-in" data-aos-duration="2000">
+                        <h5 class="card-title rounded-[0.9em] ">Human Resource</h5>
+                        <div class="img-box"><img src="./src/images/hr-manager_7376276.png" class="card-img-top"
+                                alt="sales png"></div>
+                        <button class="btn view-btn bg-[#ff5800]" id="viewBtn" type="button" data-department="HR">View
+                            Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Employee Modal -->
+    <div class="modal fade main-model add-emp-box" id="addEmployeeModal" tabindex="-1"
+        aria-labelledby="addEmployeeModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addEmployeeModalLabel">Add Employee</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addEmployeeForm" novalidate>
+                        <div class="mb-3">
+                            <label for="employeeName" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="employeeName" required minlength="2">
+                            <div class="invalid-feedback" id="nameError">Please enter employee name.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="employeeEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="employeeEmail" required>
+                            <div class="invalid-feedback" id="mailError">Please enter employee Email.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="employeeContact" class="form-label">Contact</label>
+                            <input type="tel" class="form-control" id="employeeContact" required pattern="^\d{10}$">
+                            <div class="invalid-feedback" id="contactError">Please enter employee contact number.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="gender">Gender</label><br>
+                            <select name="gender" id="gender" class="form-select" required>
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <div class="invalid-feedback">Please select a gender.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="employeeSalary" class="form-label">Salary</label>
+                            <input type="number" class="form-control" id="employeeSalary" required>
+                            <div class="invalid-feedback" id="salaryError">Please enter a valid salary.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="employeeDepartment" class="form-label">Department</label>
+                            <select class="form-control" id="employeeDepartment" required>
+                                <option value="">Select Department</option>
+                                <option value="Sales">Sales</option>
+                                <option value="Technical">Technical</option>
+                                <option value="Telecalling">Telecalling</option>
+                                <option value="HR">HR</option>
+                            </select>
+                            <div class="invalid-feedback">Please select a department.</div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Employee</button>
+                        <button type="reset" class="btn btn-primary cancel-btn">Cancel</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="./src/JavaScript/main_index.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        clifford: '#da373d',
+                    }
+                }
+            }
+        }
+    </script>
+
+</body>
+
+</html>
